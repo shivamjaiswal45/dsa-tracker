@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DSA Tracker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <div id="root">
+
+    <!-- NAV -->
+    <nav id="nav">
+      <div class="nav-brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        DSA Tracker
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-view="log">Log</button>
+        <button class="nav-tab" data-view="list">Problems</button>
+        <button class="nav-tab" data-view="stats">Stats</button>
+      </div>
+    </nav>
+
+    <!-- HERO STRIP -->
+    <div id="heroStrip">
+      <div class="hero-stat">
+        <span class="hs-num" id="hTotal">0</span>
+        <span class="hs-lbl">total</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hs-num green" id="hEasy">0</span>
+        <span class="hs-lbl">easy</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hs-num amber" id="hMed">0</span>
+        <span class="hs-lbl">medium</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hs-num red" id="hHard">0</span>
+        <span class="hs-lbl">hard</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat streak-stat">
+        <span class="hs-num streak" id="hStreak">0</span>
+        <span class="hs-lbl">day streak</span>
+      </div>
+    </div>
+
+    <!-- VIEW: LOG -->
+    <div id="view-log" class="view active">
+
+      <div class="field">
+        <label>Problem</label>
+        <input id="fName" type="text" placeholder="Two Sum · LC #1" autocomplete="off" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Difficulty</label>
+          <div class="chip-group" id="diffGroup">
+            <button class="chip chip-green active" data-val="Easy">Easy</button>
+            <button class="chip chip-amber" data-val="Medium">Medium</button>
+            <button class="chip chip-red" data-val="Hard">Hard</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <div class="chip-group" id="statusGroup">
+            <button class="chip chip-blue active" data-val="Solved">Solved</button>
+            <button class="chip chip-gray" data-val="Attempted">Tried</button>
+            <button class="chip chip-coral" data-val="Revisit">Revisit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Topic</label>
+        <select id="fTopic">
+          <option value="">Select topic</option>
+          <option>Arrays</option>
+          <option>Strings</option>
+          <option>Two Pointers</option>
+          <option>Sliding Window</option>
+          <option>Binary Search</option>
+          <option>Recursion</option>
+          <option>Backtracking</option>
+          <option>Linked List</option>
+          <option>Stack</option>
+          <option>Queue</option>
+          <option>Trees</option>
+          <option>Graphs</option>
+          <option>Dynamic Programming</option>
+          <option>Greedy</option>
+          <option>Heap</option>
+          <option>HashMap</option>
+          <option>Math</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Notes <span class="muted">(optional)</span></label>
+        <textarea id="fNotes" placeholder="Approach used, time/space complexity, patterns noticed…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>URL <span class="muted">(optional)</span></label>
+        <input id="fUrl" type="url" placeholder="https://leetcode.com/problems/…" />
+      </div>
+
+      <button id="saveBtn" class="btn-save">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Save Problem
+      </button>
+
+      <p id="toast" class="toast"></p>
+    </div>
+
+    <!-- VIEW: LIST -->
+    <div id="view-list" class="view">
+      <div class="list-controls">
+        <input id="searchQ" type="text" placeholder="Search…" class="search-box" />
+        <select id="filterD" class="filter-box">
+          <option value="">All</option>
+          <option>Easy</option>
+          <option>Medium</option>
+          <option>Hard</option>
+        </select>
+        <select id="filterS" class="filter-box">
+          <option value="">All</option>
+          <option>Solved</option>
+          <option>Attempted</option>
+          <option>Revisit</option>
+        </select>
+      </div>
+      <div id="problemList"></div>
+    </div>
+
+    <!-- VIEW: STATS -->
+    <div id="view-stats" class="view">
+      <div class="stats-section">
+        <p class="section-lbl">Topics breakdown</p>
+        <div id="topicBars"></div>
+      </div>
+      <div class="stats-section">
+        <p class="section-lbl">Last 14 days</p>
+        <div id="heatRow"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
